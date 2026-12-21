@@ -161,6 +161,7 @@ export function MessageItem({
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
                   onKeyDown={onEditKey}
+                  // biome-ignore lint/a11y/noAutofocus: focus follows the user choosing Edit.
                   autoFocus
                   rows={Math.min(8, draft.split('\n').length + 1)}
                   aria-label="Edit message"
@@ -186,7 +187,7 @@ export function MessageItem({
             ) : (
               <div className="[&_.chat-markdown>*:last-child]:inline">
                 {streaming && !message.content ? (
-                  <span className="flex gap-1 py-1.5" aria-label="The AI is thinking">
+                  <span className="flex gap-1 py-1.5" role="status" aria-label="The AI is thinking">
                     {[0, 150, 300].map((d) => (
                       <span
                         key={d}

@@ -157,7 +157,12 @@ export function CodeEditor({
               changed.
             </p>
           ) : (
-            <div className="w-2/3 max-w-md space-y-2" aria-busy="true" aria-label="Opening file">
+            <div
+              className="w-2/3 max-w-md space-y-2"
+              role="status"
+              aria-busy="true"
+              aria-label="Opening file"
+            >
               {[70, 90, 55, 80].map((w) => (
                 <div
                   key={w}

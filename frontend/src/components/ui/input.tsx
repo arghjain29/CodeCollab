@@ -13,6 +13,7 @@ export function Textarea({ className, ...props }: ComponentProps<'textarea'>) {
 }
 
 export function Label({ className, ...props }: ComponentProps<'label'>) {
+  // biome-ignore lint/a11y/noLabelWithoutControl: a primitive; callers pass htmlFor.
   return <label className={cn('text-sm font-medium', className)} {...props} />;
 }
 

@@ -211,6 +211,7 @@ function PlanMeter({
           {used} of {limit} {unit}
         </span>
       </div>
+      {/* biome-ignore lint/a11y/useSemanticElements: a styled bar; the native meter element cannot be themed to match. */}
       <div
         className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface-2"
         role="meter"

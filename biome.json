@@ -50,5 +50,11 @@
       }
     }
   },
+  "overrides": [
+    {
+      "includes": ["video/**"],
+      "linter": { "rules": { "a11y": "off" } }
+    }
+  ],
   "assist": { "enabled": false }
 }
