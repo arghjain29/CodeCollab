@@ -49,16 +49,16 @@ export function Composer({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const fit = () => {
+    const fitHeight = () => {
       el.style.height = 'auto';
       el.style.height = `${Math.min(el.scrollHeight, 180)}px`;
     };
-    fit();
+    fitHeight();
     let lastWidth = el.clientWidth;
     const ro = new ResizeObserver(() => {
       if (el.clientWidth !== lastWidth) {
         lastWidth = el.clientWidth;
-        fit();
+        fitHeight();
       }
     });
     ro.observe(el);

@@ -22,7 +22,7 @@ export function buildTree(entries: FileEntry[]): TreeNode[] {
         Number(b.entry.kind === 'folder') - Number(a.entry.kind === 'folder') ||
         a.name.localeCompare(b.name),
     );
-    nodes.forEach((n) => sort(n.children));
+    for (const n of nodes) sort(n.children);
   };
   sort(root);
   return root;

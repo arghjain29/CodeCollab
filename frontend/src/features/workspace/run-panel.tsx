@@ -124,7 +124,7 @@ export const RunPanel = forwardRef<RunPanelHandle, { projectId: string }>(functi
     const t = term.current!;
     t.clear();
 
-    let files;
+    let files: Awaited<ReturnType<typeof fetchSnapshot>>;
     try {
       files = await fetchSnapshot(projectId);
     } catch (err) {

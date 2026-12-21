@@ -21,7 +21,7 @@ export function useTheme() {
     } catch {
       // Storage blocked: the theme still applies for this session.
     }
-    listeners.forEach((l) => l());
+    for (const l of listeners) l();
   }, []);
 
   return { theme, setTheme, toggle: () => setTheme(theme === 'dark' ? 'light' : 'dark') };

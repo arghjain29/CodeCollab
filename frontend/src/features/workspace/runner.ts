@@ -15,7 +15,9 @@ export const runtimeSupported = () => typeof window !== 'undefined' && window.cr
 
 function container(): Promise<WebContainer> {
   booting ??= WebContainer.boot({ coep: 'credentialless', workdirName: 'project' }).then((wc) => {
-    wc.on('server-ready', (_port, url) => listeners.forEach((l) => l(url)));
+    wc.on('server-ready', (_port, url) => {
+      for (const l of listeners) l(url);
+    });
     return wc;
   });
   return booting;
@@ -55,7 +57,8 @@ function toTree(files: FileSnapshot[]): FileSystemTree {
     const parts = path.split('/');
     let dir = tree;
     for (const part of parts.slice(0, -1)) {
-      const next = (dir[part] ??= { directory: {} });
+      dir[part] ??= { directory: {} };
+      const next = dir[part];
       if (!('directory' in next)) break; // A file where a folder should be: skip.
       dir = next.directory;
     }
@@ -89,7 +92,8 @@ export class ProjectRun {
   ) {}
 
   async start(files: FileSnapshot[], size: { cols: number; rows: number }) {
-    const wc = (this.wc = await container());
+    const wc = await container();
+    this.wc = wc;
     this.previewListener = (url) => !this.stopped && this.cb.onPreview(url);
     listeners.add(this.previewListener);
 

@@ -79,7 +79,7 @@ chatRouter.post('/', sendLimiter, async (req, res) => {
   const asksAi = mentionsAi(input.content);
   if (asksAi) await authorizeAiRequest(user, String(access.project._id), access.membership.role);
 
-  let message;
+  let message: Awaited<ReturnType<typeof sendMessage>>;
   try {
     message = await sendMessage(access, user._id, input);
   } catch (err) {
