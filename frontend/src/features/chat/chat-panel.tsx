@@ -255,12 +255,11 @@ export function ChatPanel({
   // ---- Read state ----
 
   const latestId = shown.at(-1)?.id;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: markRead is stable enough; re-run when new messages arrive or visibility changes.
   useEffect(() => {
     if (!visible || project.unreadCount === 0 || !atBottom()) return;
     const t = window.setTimeout(() => markRead.mutate(), 600);
     return () => window.clearTimeout(t);
-    // markRead is stable enough; re-run when new messages arrive or visibility changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible, latestId, project.unreadCount, showJump]);
 
   // ---- Typing ----

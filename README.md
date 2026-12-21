@@ -113,7 +113,7 @@ flowchart LR
 | AI       | Official Gemini and Anthropic SDKs behind a small provider layer                             |
 | Payments | Razorpay Payment Links and webhooks                                                          |
 | Running  | WebContainer API                                                                             |
-| Tooling  | TypeScript everywhere, npm workspaces, Vitest, ESLint, Prettier, GitHub Actions              |
+| Tooling  | TypeScript everywhere, npm workspaces, Vitest, Biome, GitHub Actions                         |
 
 ## Getting started
 
@@ -166,9 +166,9 @@ All commands run from the repository root.
 | `npm run dev`               | Start the API and the web app together                                |
 | `npm run build`             | Production build of both apps                                         |
 | `npm test`                  | Vitest suites for every workspace (the API uses an in-memory MongoDB) |
-| `npm run lint`              | ESLint across the repo                                                |
+| `npm run lint`              | Lint the repo with Biome                                              |
 | `npm run typecheck`         | TypeScript checks for every workspace                                 |
-| `npm run format`            | Format with Prettier                                                  |
+| `npm run format`            | Format with Biome                                                     |
 | `npm run shots -w frontend` | Re-capture `docs/screenshots` (needs the dev server running)          |
 | `npm run pro -w backend`    | Show, grant or revoke Pro for an account (see [Payments](#payments))  |
 

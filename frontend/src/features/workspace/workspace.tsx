@@ -141,14 +141,13 @@ export function Workspace({ project, me }: { project: Project; me: Me }) {
   }, [byId, open, isPending, closeTab]);
 
   // First visit: open the most useful file.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only when the file list first arrives.
   useEffect(() => {
     if (isPending || open.length > 0) return;
     const first =
       files.find((f) => /^(README\.md|index\.html)$/i.test(f.path)) ??
       files.find((f) => f.kind === 'file');
     if (first) openTab(first.id);
-    // Only when the file list first arrives.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isPending]);
 
   const activeFile = active ? byId.get(active) : undefined;
