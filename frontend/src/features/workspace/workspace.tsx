@@ -188,7 +188,7 @@ export function Workspace({ project, me }: { project: Project; me: Me }) {
                     : 'bg-paper/60 text-ink-muted',
                 )}
               >
-                <button
+                <button type="button"
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActive(id)}
@@ -197,7 +197,7 @@ export function Workspace({ project, me }: { project: Project; me: Me }) {
                 >
                   {name}
                 </button>
-                <button
+                <button type="button"
                   onClick={() => closeTab(id)}
                   aria-label={`Close ${name}`}
                   className="mr-1 rounded p-0.5 opacity-60 hover:bg-surface-2 hover:opacity-100"
@@ -272,7 +272,7 @@ export function Workspace({ project, me }: { project: Project; me: Me }) {
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex gap-1 border-b border-line bg-surface px-2 pt-1.5" role="tablist">
         {(['chat', 'run'] as const).map((v) => (
-          <button
+          <button type="button"
             key={v}
             role="tab"
             aria-selected={sideView === v}
@@ -302,7 +302,7 @@ export function Workspace({ project, me }: { project: Project; me: Me }) {
       <div data-workspace className="flex min-h-0 flex-1 flex-col">
         <div className="flex border-b border-line bg-surface p-1 text-sm" role="tablist">
           {(['files', 'code', 'chat', 'run'] as const).map((v) => (
-            <button
+            <button type="button"
               key={v}
               role="tab"
               aria-selected={mobileView === v}

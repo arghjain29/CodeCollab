@@ -20,7 +20,7 @@ export function IntervalToggle({
       aria-label="Billing period"
     >
       {(['month', 'year'] as const).map((v) => (
-        <button
+        <button type="button"
           key={v}
           role="radio"
           aria-checked={value === v}

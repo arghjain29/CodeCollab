@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { C, F, ON_PRESENCE, THEME } from './theme';
 

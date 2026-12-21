@@ -37,7 +37,7 @@ describe('plan card', () => {
   });
 
   it('lists what the plan includes', () => {
-    render(<PlanCard plan="pro" interval="month" action={<button>Get Pro</button>} />);
+    render(<PlanCard plan="pro" interval="month" action={<button type="button">Get Pro</button>} />);
     for (const feature of PLANS.pro.features) {
       expect(screen.getByText(feature)).toBeVisible();
     }

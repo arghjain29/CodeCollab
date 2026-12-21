@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
 import { C, CODE, F, FILES } from './theme';
 import { Caption, Caret, Mark, Pointer, Tree, Window, typeOut, useEnter } from './ui';

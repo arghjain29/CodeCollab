@@ -46,7 +46,7 @@ function ChangeRow({ change }: { change: AiChange }) {
 
   return (
     <li className="border-t border-line first:border-t-0">
-      <button
+      <button type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs hover:bg-surface-2"

@@ -114,7 +114,7 @@ function Dashboard() {
               {FILTERS.map((f) => {
                 const count = projects?.filter(f.match).length;
                 return (
-                  <button
+                  <button type="button"
                     key={f.id}
                     role="tab"
                     aria-selected={filter === f.id}
@@ -168,7 +168,7 @@ function Dashboard() {
                 {filter !== 'shared' && !search && !atLimit && (
                   <CreateProjectDialog
                     trigger={
-                      <button className="flex min-h-48 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line text-sm text-ink-muted transition-colors hover:border-cobalt hover:text-cobalt">
+                      <button type="button" className="flex min-h-48 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line text-sm text-ink-muted transition-colors hover:border-cobalt hover:text-cobalt">
                         <Plus className="size-5" />
                         New project
                       </button>
