@@ -293,6 +293,7 @@ export function ProductTour() {
           <div className="ml-auto flex gap-1.5">
             {SCENES.map((s, i) => (
               <button
+                type="button"
                 key={s.caption}
                 onClick={() => setScene(i)}
                 aria-label={s.caption}

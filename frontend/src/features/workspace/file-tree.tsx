@@ -362,6 +362,7 @@ export function FileTree({
           }
         />
         {isOpen && (node.children.length > 0 || newHere) && (
+          // biome-ignore lint/a11y/useSemanticElements: WAI-ARIA tree pattern: a group of tree items.
           <ul role="group">
             {newHere}
             {node.children.map((c) => renderNode(c, depth + 1))}
@@ -490,6 +491,8 @@ export function FileTree({
 
       <ContextMenu>
         <ContextMenuTrigger asChild>
+          {/* biome-ignore lint/a11y/noStaticElementInteractions: a click on the empty background clears the selection; the tree has its own keys. */}
+          {/* biome-ignore lint/a11y/useKeyWithClickEvents: a click on the empty background clears the selection; the tree has its own keys. */}
           <div
             className={cn(
               'min-h-0 flex-1 overflow-y-auto px-1.5 pb-3',
@@ -504,6 +507,7 @@ export function FileTree({
                 {canEdit ? 'No files yet. Create one to start.' : 'This project has no files yet.'}
               </p>
             ) : (
+              // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: WAI-ARIA tree pattern, with its own key handling.
               <ul ref={listRef} role="tree" aria-label="Project files" onKeyDown={onTreeKeyDown}>
                 {rootNew}
                 {tree.map((n) => renderNode(n, 0))}

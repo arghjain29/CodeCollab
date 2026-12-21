@@ -1,6 +1,6 @@
 import { PLANS, type BillingInterval, type PlanId } from '@codecollab/shared';
 import { Check } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { formatInr } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
@@ -13,6 +13,7 @@ export function IntervalToggle({
   onChange: (v: BillingInterval) => void;
 }) {
   const saving = Math.round(100 - (PLANS.pro.price.yearly / (PLANS.pro.price.monthly * 12)) * 100);
+  const name = useId();
   return (
     <div
       className="inline-flex rounded-lg border border-line bg-surface p-0.5 text-sm"
@@ -20,23 +21,28 @@ export function IntervalToggle({
       aria-label="Billing period"
     >
       {(['month', 'year'] as const).map((v) => (
-        <button
+        <label
           key={v}
-          role="radio"
-          aria-checked={value === v}
-          onClick={() => onChange(v)}
           className={cn(
-            'rounded-md px-3 py-1.5',
+            'cursor-pointer rounded-md px-3 py-1.5 has-focus-visible:ring-2 has-focus-visible:ring-cobalt/40',
             value === v ? 'bg-ink text-paper font-medium' : 'text-ink-muted hover:text-ink',
           )}
         >
+          <input
+            type="radio"
+            name={name}
+            value={v}
+            checked={value === v}
+            onChange={() => onChange(v)}
+            className="sr-only"
+          />
           {v === 'month' ? 'Monthly' : 'Yearly'}
           {v === 'year' && (
             <span className={cn('ml-1.5 text-xs', value === v ? 'text-marigold' : 'text-teal')}>
               save {saving}%
             </span>
           )}
-        </button>
+        </label>
       ))}
     </div>
   );

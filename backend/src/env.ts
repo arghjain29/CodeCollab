@@ -66,7 +66,7 @@ const EnvSchema = z.object({
 
 const parsed = EnvSchema.safeParse(process.env);
 if (!parsed.success) {
-  console.error('Invalid environment configuration:\n' + z.prettifyError(parsed.error));
+  console.error(`Invalid environment configuration:\n${z.prettifyError(parsed.error)}`);
   process.exit(1);
 }
 

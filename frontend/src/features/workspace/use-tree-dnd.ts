@@ -30,7 +30,12 @@ export function useTreeDnd({
     if (hover.current) window.clearTimeout(hover.current.timer);
     hover.current = null;
   };
-  useEffect(() => clearHover, []);
+  useEffect(
+    () => () => {
+      if (hover.current) window.clearTimeout(hover.current.timer);
+    },
+    [],
+  );
 
   const reset = () => {
     clearHover();

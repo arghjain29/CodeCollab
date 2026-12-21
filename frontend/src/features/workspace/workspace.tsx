@@ -141,14 +141,13 @@ export function Workspace({ project, me }: { project: Project; me: Me }) {
   }, [byId, open, isPending, closeTab]);
 
   // First visit: open the most useful file.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only when the file list first arrives.
   useEffect(() => {
     if (isPending || open.length > 0) return;
     const first =
       files.find((f) => /^(README\.md|index\.html)$/i.test(f.path)) ??
       files.find((f) => f.kind === 'file');
     if (first) openTab(first.id);
-    // Only when the file list first arrives.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isPending]);
 
   const activeFile = active ? byId.get(active) : undefined;
@@ -190,6 +189,7 @@ export function Workspace({ project, me }: { project: Project; me: Me }) {
                 )}
               >
                 <button
+                  type="button"
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActive(id)}
@@ -199,6 +199,7 @@ export function Workspace({ project, me }: { project: Project; me: Me }) {
                   {name}
                 </button>
                 <button
+                  type="button"
                   onClick={() => closeTab(id)}
                   aria-label={`Close ${name}`}
                   className="mr-1 rounded p-0.5 opacity-60 hover:bg-surface-2 hover:opacity-100"
@@ -274,6 +275,7 @@ export function Workspace({ project, me }: { project: Project; me: Me }) {
       <div className="flex gap-1 border-b border-line bg-surface px-2 pt-1.5" role="tablist">
         {(['chat', 'run'] as const).map((v) => (
           <button
+            type="button"
             key={v}
             role="tab"
             aria-selected={sideView === v}
@@ -304,6 +306,7 @@ export function Workspace({ project, me }: { project: Project; me: Me }) {
         <div className="flex border-b border-line bg-surface p-1 text-sm" role="tablist">
           {(['files', 'code', 'chat', 'run'] as const).map((v) => (
             <button
+              type="button"
               key={v}
               role="tab"
               aria-selected={mobileView === v}

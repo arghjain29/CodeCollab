@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { Composition, continueRender, delayRender } from 'remotion';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/instrument-sans';

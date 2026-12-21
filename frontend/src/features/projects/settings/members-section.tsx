@@ -46,6 +46,7 @@ export function MembersSection({ project }: { project: Project }) {
       <ul className="divide-y divide-line rounded-xl border border-line bg-surface">
         {isPending &&
           Array.from({ length: 2 }, (_, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: fixed-length loading skeleton.
             <li key={i} className="flex items-center gap-3 p-4">
               <span className="size-8 animate-pulse rounded-full bg-surface-2" />
               <span className="h-4 w-32 animate-pulse rounded bg-surface-2" />

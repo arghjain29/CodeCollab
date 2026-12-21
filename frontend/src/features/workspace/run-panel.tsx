@@ -124,7 +124,7 @@ export const RunPanel = forwardRef<RunPanelHandle, { projectId: string }>(functi
     const t = term.current!;
     t.clear();
 
-    let files;
+    let files: Awaited<ReturnType<typeof fetchSnapshot>>;
     try {
       files = await fetchSnapshot(projectId);
     } catch (err) {
@@ -211,6 +211,7 @@ export const RunPanel = forwardRef<RunPanelHandle, { projectId: string }>(functi
         <div className="ml-auto flex rounded-lg border border-line p-0.5 text-xs" role="tablist">
           {(['preview', 'terminal'] as const).map((v) => (
             <button
+              type="button"
               key={v}
               role="tab"
               aria-selected={view === v}

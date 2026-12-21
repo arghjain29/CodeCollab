@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { AbsoluteFill, Sequence } from 'remotion';
 import { C } from './theme';
 import { AskAi, CoEdit, Cta, Hook, Review, Run } from './scenes';

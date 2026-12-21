@@ -21,16 +21,16 @@ function useDiff(change: AiChange): { lines: Line[]; added: number; removed: num
       const rows = part.value.replace(/\n$/, '').split('\n');
       if (part.added) {
         added += rows.length;
-        rows.forEach((text) => lines.push({ kind: 'add', text }));
+        for (const text of rows) lines.push({ kind: 'add', text });
       } else if (part.removed) {
         removed += rows.length;
-        rows.forEach((text) => lines.push({ kind: 'del', text }));
+        for (const text of rows) lines.push({ kind: 'del', text });
       } else if (rows.length > 6) {
-        rows.slice(0, 2).forEach((text) => lines.push({ kind: 'same', text }));
+        for (const text of rows.slice(0, 2)) lines.push({ kind: 'same', text });
         lines.push({ kind: 'gap', text: `${rows.length - 4} unchanged lines` });
-        rows.slice(-2).forEach((text) => lines.push({ kind: 'same', text }));
+        for (const text of rows.slice(-2)) lines.push({ kind: 'same', text });
       } else {
-        rows.forEach((text) => lines.push({ kind: 'same', text }));
+        for (const text of rows) lines.push({ kind: 'same', text });
       }
     }
     return { lines, added, removed };
@@ -47,6 +47,7 @@ function ChangeRow({ change }: { change: AiChange }) {
   return (
     <li className="border-t border-line first:border-t-0">
       <button
+        type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs hover:bg-surface-2"
@@ -85,11 +86,13 @@ function ChangeRow({ change }: { change: AiChange }) {
         <pre className="max-h-72 overflow-auto border-t border-line bg-paper py-1 font-mono text-[11.5px] leading-5">
           {lines.map((l, i) =>
             l.kind === 'gap' ? (
+              // biome-ignore lint/suspicious/noArrayIndexKey: static diff rows; the line position is their identity.
               <div key={i} className="px-3 text-ink-muted italic">
                 … {l.text}
               </div>
             ) : (
               <div
+                // biome-ignore lint/suspicious/noArrayIndexKey: static diff rows; the line position is their identity.
                 key={i}
                 className={cn(
                   'px-3 whitespace-pre',

@@ -59,6 +59,7 @@ export function CodeEditor({
     wrapNow.current = wrap;
   });
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `path` only affects the language (handled below) and the aria label.
   useEffect(() => {
     const provider = openDocument(fileDocName(fileId), {
       onSynced: () => setStatus('ready'),
@@ -118,8 +119,6 @@ export function CodeEditor({
       provider.destroy();
       setStatus('connecting');
     };
-    // `path` only affects the language (handled below) and the aria label.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fileId, readOnly, me.id, me.username]);
 
   // Apply the wrap setting to the open editor, and remember it for the next file and session.
@@ -158,7 +157,12 @@ export function CodeEditor({
               changed.
             </p>
           ) : (
-            <div className="w-2/3 max-w-md space-y-2" aria-busy="true" aria-label="Opening file">
+            <div
+              className="w-2/3 max-w-md space-y-2"
+              role="status"
+              aria-busy="true"
+              aria-label="Opening file"
+            >
               {[70, 90, 55, 80].map((w) => (
                 <div
                   key={w}

@@ -49,16 +49,16 @@ export function Composer({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const fit = () => {
+    const fitHeight = () => {
       el.style.height = 'auto';
       el.style.height = `${Math.min(el.scrollHeight, 180)}px`;
     };
-    fit();
+    fitHeight();
     let lastWidth = el.clientWidth;
     const ro = new ResizeObserver(() => {
       if (el.clientWidth !== lastWidth) {
         lastWidth = el.clientWidth;
-        fit();
+        fitHeight();
       }
     });
     ro.observe(el);
@@ -152,15 +152,16 @@ export function Composer({
   return (
     <div className="relative border-t border-line p-2">
       {mention && candidates.length > 0 && (
-        <ul
+        <div
           role="listbox"
           aria-label="Mention someone"
           className="absolute right-2 bottom-full left-2 mb-1 max-h-56 overflow-y-auto rounded-xl border border-line bg-surface p-1 shadow-lg"
         >
           {candidates.map((m, i) => (
-            <li
+            <div
               key={m.key}
               role="option"
+              tabIndex={-1}
               aria-selected={i === mention.index}
               onMouseDown={(e) => {
                 e.preventDefault();
@@ -182,15 +183,16 @@ export function Composer({
               {!m.member && (
                 <span className="text-xs text-ink-muted">asks the AI pair-programmer</span>
               )}
-            </li>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
       <div className="flex items-end gap-2 rounded-xl border border-line bg-surface px-2 py-1.5 focus-within:border-cobalt focus-within:ring-2 focus-within:ring-cobalt/20">
         <textarea
           ref={ref}
           rows={1}
           value={text}
+          // biome-ignore lint/a11y/noAutofocus: only when the caller opens the composer on purpose.
           autoFocus={autoFocus}
           placeholder={placeholder}
           aria-label={placeholder}

@@ -161,6 +161,7 @@ export function MessageItem({
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
                   onKeyDown={onEditKey}
+                  // biome-ignore lint/a11y/noAutofocus: focus follows the user choosing Edit.
                   autoFocus
                   rows={Math.min(8, draft.split('\n').length + 1)}
                   aria-label="Edit message"
@@ -186,7 +187,7 @@ export function MessageItem({
             ) : (
               <div className="[&_.chat-markdown>*:last-child]:inline">
                 {streaming && !message.content ? (
-                  <span className="flex gap-1 py-1.5" aria-label="The AI is thinking">
+                  <span className="flex gap-1 py-1.5" role="status" aria-label="The AI is thinking">
                     {[0, 150, 300].map((d) => (
                       <span
                         key={d}
@@ -222,7 +223,11 @@ export function MessageItem({
             >
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button className="p-1.5 text-ink-muted hover:text-ink" aria-label="Add reaction">
+                  <button
+                    type="button"
+                    className="p-1.5 text-ink-muted hover:text-ink"
+                    aria-label="Add reaction"
+                  >
                     <SmilePlus className="size-4" />
                   </button>
                 </DropdownMenuTrigger>
@@ -243,6 +248,7 @@ export function MessageItem({
               </DropdownMenu>
               {!inThread && onReply && (
                 <button
+                  type="button"
                   onClick={onReply}
                   className="p-1.5 text-ink-muted hover:text-ink"
                   aria-label="Reply in thread"
@@ -254,6 +260,7 @@ export function MessageItem({
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <button
+                      type="button"
                       className="p-1.5 text-ink-muted hover:text-ink"
                       aria-label="More actions"
                     >
@@ -283,6 +290,7 @@ export function MessageItem({
 
         {canStop && ai && (
           <button
+            type="button"
             onClick={() => ai.onStop(message.id)}
             className="mt-1 flex items-center gap-1 rounded-full border border-line bg-surface px-2 py-0.5 text-xs text-ink-muted hover:text-ink"
           >
@@ -318,11 +326,11 @@ export function MessageItem({
             ) : (
               <span className="text-danger">
                 Not sent.{' '}
-                <button className="font-medium underline" onClick={pending.retry}>
+                <button type="button" className="font-medium underline" onClick={pending.retry}>
                   Retry
                 </button>{' '}
                 or{' '}
-                <button className="underline" onClick={pending.discard}>
+                <button type="button" className="underline" onClick={pending.discard}>
                   discard
                 </button>
               </span>
@@ -336,6 +344,7 @@ export function MessageItem({
               const reacted = r.userIds.includes(meId);
               return (
                 <button
+                  type="button"
                   key={r.emoji}
                   onClick={() => onReact(r.emoji as Reaction)}
                   title={r.userIds.map(nameOf).join(', ')}
@@ -357,6 +366,7 @@ export function MessageItem({
 
         {!inThread && message.replyCount > 0 && onReply && (
           <button
+            type="button"
             onClick={onReply}
             className="mt-1 px-1 text-xs font-medium text-cobalt hover:underline"
           >
