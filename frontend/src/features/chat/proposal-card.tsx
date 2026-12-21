@@ -46,7 +46,8 @@ function ChangeRow({ change }: { change: AiChange }) {
 
   return (
     <li className="border-t border-line first:border-t-0">
-      <button type="button"
+      <button
+        type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs hover:bg-surface-2"
@@ -85,11 +86,13 @@ function ChangeRow({ change }: { change: AiChange }) {
         <pre className="max-h-72 overflow-auto border-t border-line bg-paper py-1 font-mono text-[11.5px] leading-5">
           {lines.map((l, i) =>
             l.kind === 'gap' ? (
+              // biome-ignore lint/suspicious/noArrayIndexKey: static diff rows; the line position is their identity.
               <div key={i} className="px-3 text-ink-muted italic">
                 … {l.text}
               </div>
             ) : (
               <div
+                // biome-ignore lint/suspicious/noArrayIndexKey: static diff rows; the line position is their identity.
                 key={i}
                 className={cn(
                   'px-3 whitespace-pre',

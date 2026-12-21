@@ -210,7 +210,8 @@ export const RunPanel = forwardRef<RunPanelHandle, { projectId: string }>(functi
 
         <div className="ml-auto flex rounded-lg border border-line p-0.5 text-xs" role="tablist">
           {(['preview', 'terminal'] as const).map((v) => (
-            <button type="button"
+            <button
+              type="button"
               key={v}
               role="tab"
               aria-selected={view === v}

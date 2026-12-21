@@ -222,7 +222,11 @@ export function MessageItem({
             >
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button type="button" className="p-1.5 text-ink-muted hover:text-ink" aria-label="Add reaction">
+                  <button
+                    type="button"
+                    className="p-1.5 text-ink-muted hover:text-ink"
+                    aria-label="Add reaction"
+                  >
                     <SmilePlus className="size-4" />
                   </button>
                 </DropdownMenuTrigger>
@@ -242,7 +246,8 @@ export function MessageItem({
                 </DropdownMenuContent>
               </DropdownMenu>
               {!inThread && onReply && (
-                <button type="button"
+                <button
+                  type="button"
                   onClick={onReply}
                   className="p-1.5 text-ink-muted hover:text-ink"
                   aria-label="Reply in thread"
@@ -253,7 +258,8 @@ export function MessageItem({
               {(mine || isOwner) && (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <button type="button"
+                    <button
+                      type="button"
                       className="p-1.5 text-ink-muted hover:text-ink"
                       aria-label="More actions"
                     >
@@ -282,7 +288,8 @@ export function MessageItem({
         </div>
 
         {canStop && ai && (
-          <button type="button"
+          <button
+            type="button"
             onClick={() => ai.onStop(message.id)}
             className="mt-1 flex items-center gap-1 rounded-full border border-line bg-surface px-2 py-0.5 text-xs text-ink-muted hover:text-ink"
           >
@@ -335,7 +342,8 @@ export function MessageItem({
             {message.reactions.map((r) => {
               const reacted = r.userIds.includes(meId);
               return (
-                <button type="button"
+                <button
+                  type="button"
                   key={r.emoji}
                   onClick={() => onReact(r.emoji as Reaction)}
                   title={r.userIds.map(nameOf).join(', ')}
@@ -356,7 +364,8 @@ export function MessageItem({
         )}
 
         {!inThread && message.replyCount > 0 && onReply && (
-          <button type="button"
+          <button
+            type="button"
             onClick={onReply}
             className="mt-1 px-1 text-xs font-medium text-cobalt hover:underline"
           >

@@ -422,7 +422,8 @@ export function ChatPanel({
         </div>
 
         {showJump && (
-          <button type="button"
+          <button
+            type="button"
             onClick={() => {
               const el = scroller.current;
               if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });

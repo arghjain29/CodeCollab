@@ -114,7 +114,8 @@ function Dashboard() {
               {FILTERS.map((f) => {
                 const count = projects?.filter(f.match).length;
                 return (
-                  <button type="button"
+                  <button
+                    type="button"
                     key={f.id}
                     role="tab"
                     aria-selected={filter === f.id}
@@ -151,6 +152,7 @@ function Dashboard() {
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy={isPending}>
             {isPending ? (
+              // biome-ignore lint/suspicious/noArrayIndexKey: fixed-length loading skeleton.
               Array.from({ length: 3 }, (_, i) => <ProjectCardSkeleton key={i} />)
             ) : visible.length === 0 ? (
               <p className="col-span-full py-16 text-center text-sm text-ink-muted">
@@ -168,7 +170,10 @@ function Dashboard() {
                 {filter !== 'shared' && !search && !atLimit && (
                   <CreateProjectDialog
                     trigger={
-                      <button type="button" className="flex min-h-48 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line text-sm text-ink-muted transition-colors hover:border-cobalt hover:text-cobalt">
+                      <button
+                        type="button"
+                        className="flex min-h-48 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line text-sm text-ink-muted transition-colors hover:border-cobalt hover:text-cobalt"
+                      >
                         <Plus className="size-5" />
                         New project
                       </button>
