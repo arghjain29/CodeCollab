@@ -10,6 +10,7 @@ import { ChatPanel } from '../chat/chat-panel';
 import { CodeEditor } from './code-editor';
 import { FileTree } from './file-tree';
 import { filesQuery } from './files-api';
+import { useExportProject } from '../projects/export-project';
 import { RunPanel, type RunPanelHandle } from './run-panel';
 import { useProjectRoom, type Peer } from './use-project-room';
 
@@ -101,6 +102,7 @@ export function Workspace({ project, me }: { project: Project; me: Me }) {
   const { data: files = [], isPending } = useQuery(filesQuery(project.id));
   const { open, active, openTab, closeTab, setActive } = useTabs(project.id);
   const qc = useQueryClient();
+  const exportZip = useExportProject();
   const run = useRef<RunPanelHandle>(null);
   const isDesktop = useIsDesktop();
   const [mobileView, setMobileView] = useState<'files' | 'code' | 'chat' | 'run'>('code');
@@ -166,6 +168,8 @@ export function Workspace({ project, me }: { project: Project; me: Me }) {
       canEdit={canEdit}
       peers={peers}
       onOpen={openFile}
+      onExport={() => exportZip.mutate(project)}
+      exporting={exportZip.isPending}
     />
   );
 

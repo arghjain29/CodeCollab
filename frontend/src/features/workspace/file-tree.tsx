@@ -13,6 +13,7 @@ import {
   MoreHorizontal,
   Pencil,
   Trash2,
+  Download,
   type LucideIcon,
 } from 'lucide-react';
 import { useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
@@ -74,6 +75,8 @@ export function FileTree({
   canEdit,
   peers,
   onOpen,
+  onExport,
+  exporting,
 }: {
   projectId: string;
   entries: FileEntry[];
@@ -81,6 +84,8 @@ export function FileTree({
   canEdit: boolean;
   peers: Peer[];
   onOpen: (entry: FileEntry) => void;
+  onExport: () => void;
+  exporting: boolean;
 }) {
   const tree = useMemo(() => buildTree(entries), [entries]);
   const byId = useMemo(() => new Map(entries.map((e) => [e.id, e])), [entries]);
@@ -475,6 +480,17 @@ export function FileTree({
               </Button>
             </>
           )}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-7"
+            aria-label="Export as Zip"
+            title="Export as Zip"
+            disabled={exporting}
+            onClick={onExport}
+          >
+            <Download />
+          </Button>
           <Button
             variant="ghost"
             size="icon"

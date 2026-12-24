@@ -39,6 +39,8 @@ function setup(entries = ENTRIES) {
       canEdit
       peers={[]}
       onOpen={onOpen}
+      onExport={vi.fn()}
+      exporting={false}
     />,
   );
   return { user: userEvent.setup(), onOpen };

@@ -2,6 +2,8 @@ import type { FileEntry, FileSnapshot, Project } from '@codecollab/shared';
 import { strToU8, zipSync } from 'fflate';
 import { api } from '@/lib/api';
 import { fetchSnapshot } from '../workspace/files-api';
+import { useMutation } from '@tanstack/react-query';
+import { toastError } from './api';
 
 /** Zip a project's files. Folders are added too, so empty ones survive. */
 export function buildZip(entries: FileEntry[], files: FileSnapshot[]) {
@@ -37,4 +39,13 @@ export async function exportProject(project: Pick<Project, 'id' | 'slug'>) {
   const zip = buildZip(entries, files);
   const blob = new Blob([zip], { type: 'application/zip' });
   downloadBlob(blob, `${project.slug}.zip`);
+}
+
+export function useExportProject() {
+  return useMutation({
+    mutationFn: exportProject,
+    onError: (error) => {
+      toastError(error);
+    },
+  });
 }
